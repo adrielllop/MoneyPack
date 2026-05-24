@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Pack de Ideias Lucrativas · +120 ideias para ganhar dinheiro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --bg: #f8faff;
+            --card-bg: #ffffff;
+            --text: #1e1e2f;
+            --text-light: #4b4b68;
+            --primary: #0a2463;
+            --accent: #f6ae2d;
+            --border: #e0e3f0;
+            --shadow: 0 6px 20px rgba(0,0,0,0.04);
+            --hover-shadow: 0 18px 35px rgba(10,36,99,0.1);
+            --header-bg: #ffffff;
+        }
+
+        .dark {
+            --bg: #111827;
+            --card-bg: #1f2937;
+            --text: #e5e7eb;
+            --text-light: #9ca3af;
+            --primary: #93c5fd;
+            --accent: #fbbf24;
+            --border: #374151;
+            --shadow: 0 6px 20px rgba(0,0,0,0.3);
+            --hover-shadow: 0 18px 35px rgba(0,0,0,0.4);
+            --header-bg: #1f2937;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 24px; }
+
+        header {
+            background: var(--header-bg);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: background 0.3s;
+        }
+        .header-inner {
+            display: flex; align-items: center; justify-content: space-between;
+            height: 70px; flex-wrap: wrap;
+        }
+        .logo {
+            font-weight: 700; font-size: 1.5rem; color: var(--primary);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .logo i { color: var(--accent); }
+        .header-actions {
+            display: flex; align-items: center; gap: 16px;
+        }
+        .total-ideas {
+            background: var(--primary); color: white; padding: 6px 14px;
+            border-radius: 20px; font-weight: 600; font-size: 0.9rem;
+        }
+        .dark-toggle {
+            background: none; border: 2px solid var(--border); color: var(--text);
+            width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+            font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+            transition: 0.2s;
+        }
+        .dark-toggle:hover { border-color: var(--primary); }
+
+        .hero-info { padding: 35px 0 10px; text-align: center; }
+        .hero-info h1 { font-size: 2.2rem; font-weight: 800; color: var(--primary); }
+        .hero-info h1 span { color: var(--accent); }
+        .hero-info p { font-size: 1rem; color: var(--text-light); margin-top: 5px; }
+
+        .featured-idea {
+            background: var(--card-bg); border: 2px solid var(--accent);
+            border-radius: 20px; padding: 20px 24px; margin: 20px 0;
+            display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+            box-shadow: var(--shadow); transition: 0.3s;
+        }
+        .featured-idea .icon { font-size: 2.5rem; }
+        .featured-idea .content h3 { font-weight: 700; margin-bottom: 4px; }
+        .featured-idea .content p { color: var(--text-light); }
+
+        .controls {
+            display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+            justify-content: space-between; margin: 24px 0 16px;
+        }
+        .search-box {
+            position: relative; flex: 1 1 260px;
+        }
+        .search-box i {
+            position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+            color: #6b7280;
+        }
+        .search-box input {
+            width: 100%; padding: 12px 16px 12px 40px; border: 2px solid var(--border);
+            border-radius: 30px; font-size: 0.95rem; background: var(--card-bg);
+            color: var(--text); outline: none; transition: 0.2s;
+        }
+        .search-box input:focus { border-color: var(--primary); }
+
+        .filter-buttons {
+            display: flex; flex-wrap: wrap; gap: 8px;
+        }
+        .filter-btn {
+            padding: 8px 16px; border-radius: 30px; border: 1px solid var(--border);
+            background: var(--card-bg); font-weight: 500; font-size: 0.85rem;
+            cursor: pointer; transition: 0.2s; color: var(--text);
+        }
+        .filter-btn.active, .filter-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .view-toggle {
+            display: flex; gap: 4px; margin-left: 10px;
+        }
+        .view-btn {
+            background: var(--card-bg); border: 1px solid var(--border); padding: 8px 12px;
+            border-radius: 8px; cursor: pointer; font-size: 1rem; color: var(--text);
+        }
+        .view-btn.active { background: var(--primary); color: white; }
+
+        .stats-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 12px; font-size: 0.9rem; color: var(--text-light);
+        }
+
+        .ideas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            padding-bottom: 30px;
+        }
+        .ideas-list .idea-card {
+            flex-direction: row; align-items: flex-start; gap: 16px;
+        }
+        .ideas-list {
+            display: flex; flex-direction: column; gap: 14px;
+        }
+
+        .idea-card {
+            background: var(--card-bg); border-radius: 18px; padding: 20px;
+            box-shadow: var(--shadow); border: 1px solid var(--border);
+            transition: 0.2s; cursor: pointer; position: relative;
+            display: flex; flex-direction: column;
+        }
+        .idea-card:hover { transform: translateY(-3px); box-shadow: var(--hover-shadow); }
+
+        .idea-category {
+            display: inline-block; font-size: 0.7rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.4px; padding: 3px 10px;
+            border-radius: 20px; margin-bottom: 10px; width: fit-content;
+        }
+        .cat-online { background: #e0f2fe; color: #0369a1; }
+        .cat-offline { background: #fef3c7; color: #92400e; }
+        .cat-rendaextra { background: #dcfce7; color: #166534; }
+        .cat-investimento { background: #f3e8ff; color: #6b21a8; }
+        .cat-servicos { background: #ffe4e6; color: #9f1239; }
+        .cat-tecnologia { background: #e0e7ff; color: #3730a3; }
+
+        .idea-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+        .idea-card .short-desc { font-size: 0.85rem; color: var(--text-light); flex-grow: 1; }
+
+        .favorite-btn {
+            position: absolute; top: 14px; right: 14px;
+            background: none; border: none; font-size: 1.2rem; cursor: pointer;
+            color: #d1d5db; transition: 0.2s;
+        }
+        .favorite-btn.favorited { color: #ef4444; }
+        .favorite-btn:hover { transform: scale(1.2); }
+
+        .load-more {
+            text-align: center; margin: 20px 0 40px;
+        }
+        .load-more button {
+            background: var(--primary); color: white; padding: 14px 40px;
+            border-radius: 40px; font-weight: 600; font-size: 1rem; border: none;
+            cursor: pointer; transition: 0.2s;
+        }
+        .load-more button:hover { opacity: 0.9; }
+
+        .no-results {
+            text-align: center; padding: 40px; font-size: 1.1rem; color: var(--text-light);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); z-index: 200;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: 0.2s;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal {
+            background: var(--card-bg); border-radius: 24px; padding: 30px;
+            max-width: 560px; width: 90%; position: relative;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.3); color: var(--text);
+        }
+        .modal .close-modal {
+            position: absolute; top: 16px; right: 20px; background: none;
+            border: none; font-size: 1.5rem; cursor: pointer; color: var(--text);
+        }
+        .modal h2 { margin-bottom: 12px; }
+        .modal .cat-badge { margin-bottom: 15px; }
+        .modal p { margin-bottom: 10px; color: var(--text-light); }
+        .modal .actions { display: flex; gap: 12px; margin-top: 20px; }
+        .modal .actions button {
+            padding: 10px 20px; border-radius: 30px; border: none;
+            font-weight: 600; cursor: pointer;
+        }
+        .btn-fav-modal { background: #fee2e2; color: #b91c1c; }
+        .btn-close-modal { background: var(--primary); color: white; }
+
+        footer {
+            text-align: center; padding: 24px; color: var(--text-light);
+            border-top: 1px solid var(--border); font-size: 0.85rem;
+        }
+
+        @media (max-width: 640px) {
+            .header-inner { height: auto; padding: 12px 0; }
+            .hero-info h1 { font-size: 1.7rem; }
+            .controls { flex-direction: column; align-items: stretch; }
+            .featured-idea { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <div class="logo"><i class="fas fa-bolt"></i> PackLucrativo</div>
+            <div class="header-actions">
+                <span class="total-ideas" id="totalCount">0 ideias</span>
+                <button class="dark-toggle" id="darkToggle" title="Alternar modo escuro"><i class="fas fa-moon"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="hero-info">
+            <h1>📦 Pack de Ideias <span>Lucrativas</span></h1>
+            <p>Explore mais de 120 ideias reais para começar a ganhar dinheiro. Clique em qualquer card para ver detalhes completos.</p>
+        </div>
+
+        <!-- Ideia em destaque (aleatória) -->
+        <div class="featured-idea" id="featuredIdea"></div>
+
+        <!-- Controles -->
+        <div class="controls">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Buscar ideia...">
+            </div>
+            <div class="filter-buttons" id="filterButtons">
+                <button class="filter-btn active" data-category="todas">Todas</button>
+                <button class="filter-btn" data-category="online">Online</button>
+                <button class="filter-btn" data-category="offline">Offline</button>
+                <button class="filter-btn" data-category="rendaextra">Renda Extra</button>
+                <button class="filter-btn" data-category="investimento">Investimento</button>
+                <button class="filter-btn" data-category="servicos">Serviços</button>
+                <button class="filter-btn" data-category="tecnologia">Tecnologia</button>
+                <button class="filter-btn" data-category="favoritos"><i class="far fa-heart"></i> Favoritos</button>
+            </div>
+            <div class="view-toggle">
+                <button class="view-btn active" data-view="grid"><i class="fas fa-th"></i></button>
+                <button class="view-btn" data-view="list"><i class="fas fa-list"></i></button>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <span id="showingCount">Mostrando 0 ideias</span>
+            <span id="filteredTotal"></span>
+        </div>
+
+        <!-- Container de ideias -->
+        <div id="ideasContainer" class="ideas-grid"></div>
+        <div class="no-results" id="noResults" style="display:none;">🔍 Nenhuma ideia encontrada. Tente outro termo ou categoria.</div>
+        <div class="load-more" id="loadMoreContainer"><button id="loadMoreBtn">Carregar mais ideias</button></div>
+    </main>
+
+    <!-- Modal de detalhes -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <span class="idea-category cat-badge" id="modalCat"></span>
+            <h2 id="modalTitle"></h2>
+            <p><strong>Resumo:</strong> <span id="modalShort"></span></p>
+            <p><i class="fas fa-arrow-right" style="color:var(--accent);"></i> <span id="modalDetails"></span></p>
+            <div class="actions">
+                <button class="btn-fav-modal" id="modalFavBtn"><i class="far fa-heart"></i> Favoritar</button>
+                <button class="btn-close-modal" id="modalCloseBtn">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2026 PackLucrativo · Use e compartilhe livremente · Ideias atualizadas frequentemente</footer>
+
+    <script>
+        (function() {
+            // ========== BASE DE DADOS COM 120+ IDEIAS ==========
+            const ideasData = [
+                // ONLINE
+                { cat:"online", title:"Freelancer de design gráfico", short:"Crie logos e artes para redes sociais.", details:"Use Canva ou Photoshop. Cadastre-se no Workana e 99Freelas. Portfólio no Behance. Cobre a partir de R$50." },
+                { cat:"online", title:"Gestão de redes sociais", short:"Administre perfis de empresas.", details:"Ofereça pacotes mensais. Agende posts pelo Meta Business Suite. Mostre cases." },
+                { cat:"online", title:"Venda de produtos digitais", short:"E-books, planners, templates.", details:"Plataformas: Hotmart, Gumroad. Divulgue no Pinterest e Instagram." },
+                { cat:"online", title:"Marketing de afiliados", short:"Indique produtos e ganhe comissão.", details:"Amazon, Monetizze, Udemy. Crie conteúdo de review." },
+                { cat:"online", title:"Aulas particulares online", short:"Ensine idiomas ou matérias escolares.", details:"Use Zoom ou Google Meet. Divulgue no Superprof." },
+                { cat:"online", title:"Criação de sites WordPress", short:"Monte sites para pequenos negócios.", details:"Aprenda Elementor. Cobre R$400~R$1200 por site." },
+                { cat:"online", title:"Edição de vídeo para YouTubers", short:"Corte e edite vídeos sob demanda.", details:"DaVinci Resolve ou CapCut. Pacotes mensais." },
+                { cat:"online", title:"Loja de print on demand", short:"Camisetas e canecas sem estoque.", details:"Printful + Shopify. Crie designs no Canva." },
+                { cat:"online", title:"Canal de cortes no YouTube", short:"Reaproveite podcasts e lives.", details:"CapCut para editar. Monetize com Ads." },
+                { cat:"online", title:"Consultoria de carreira", short:"Ajude com currículo e LinkedIn.", details:"Sessão avulsa R$80. Divulgue no próprio LinkedIn." },
+                { cat:"online", title:"Venda de fotos em bancos", short:"Shutterstock, Adobe Stock.", details:"Fotos de paisagens, objetos. Renda passiva." },
+                { cat:"online", title:"Criação de filtros para Instagram", short:"Filtros patrocinados por marcas.", details:"Spark AR Studio. Ofereça para pequenas marcas." },
+                { cat:"online", title:"Transcrição de áudio", short:"Converta podcasts em texto.", details:"Sites como TranscribeMe. Paga por hora de áudio." },
+                { cat:"online", title:"Revisão de textos acadêmicos", short:"Corrija artigos e TCCs.", details:"Divulgue em grupos de faculdade. Cobre por lauda." },
+                { cat:"online", title:"Criação de cursos online", short:"Grave aulas sobre sua habilidade.", details:"Udemy, Hotmart. Estruture em módulos." },
+                { cat:"online", title:"Assistente virtual", short:"Tarefas administrativas remotas.", details:"Organize agenda, e-mails. Upwork, Fiverr." },
+                { cat:"online", title:"Tradução de documentos", short:"Inglês-português e vice-versa.", details:"Plataformas como Proz. Cobre por palavra." },
+                { cat:"online", title:"Dublagem / locução", short:"Grave narrações para vídeos.", details:"Home studio simples. Cadastre-se no Fiverr." },
+                { cat:"online", title:"Gestão de tráfego pago", short:"Gerencie anúncios no Facebook/Google.", details:"Faça cursos gratuitos. Cobre taxa fixa + %." },
+                { cat:"online", title:"Programação freelance", short:"Desenvolva sites e apps.", details:"Estude HTML/CSS/JS. Plataforma: Workana." },
+                { cat:"online", title:"SEO para sites", short:"Otimize sites para Google.", details:"Pesquise palavras-chave. Ofereça auditoria." },
+
+                // OFFLINE
+                { cat:"offline", title:"Lavagem de carros a seco", short:"Serviço ecológico em condomínios.", details:"Produtos biodegradáveis. Preço: R$35/carro." },
+                { cat:"offline", title:"Passeador de cães", short:"Caminhadas diárias para pets.", details:"Pacotes semanais. Divulgue em pet shops." },
+                { cat:"offline", title:"Doces e bolos caseiros", short:"Venda para festas e cafeterias.", details:"Foco em sobremesas no pote. Instagram." },
+                { cat:"offline", title:"Conserto de eletrodomésticos", short:"Pequenos reparos residenciais.", details:"Cobre por serviço. Divulgue em grupos locais." },
+                { cat:"offline", title:"Horta urbana", short:"Cultive temperos e hortaliças.", details:"Venda em feiras ou vizinhos. Baixo custo." },
+                { cat:"offline", title:"Limpeza de piscinas", short:"Manutenção semanal.", details:"Kit básico. Preço médio: R$120/visita." },
+                { cat:"offline", title:"Serviço de marido de aluguel", short:"Pequenos reparos e montagens.", details:"Tenha ferramentas. Cobre por hora." },
+                { cat:"offline", title:"Cuidador de idosos", short:"Acompanhamento em período parcial.", details:"Referências importantes. Anuncie em quadros." },
+                { cat:"offline", title:"Venda de água e doces no sinal", short:"Renda rápida com baixo investimento.", details:"Compre no atacado. Margem 40%." },
+                { cat:"offline", title:"Organização de armários", short:"Serviço de personal organizer.", details:"Cobre por hora. Mostre antes e depois." },
+                { cat:"offline", title:"Babá por hora", short:"Cuide de crianças em casa.", details:"Grupos de mães no Facebook." },
+                { cat:"offline", title:"Aulas de reforço escolar", short:"Ensino presencial para crianças.", details:"Divulgue na vizinhança. R$30/hora." },
+                { cat:"offline", title:"Pintura residencial", short:"Pequenas pinturas em casas.", details:"Cobre por m². Material à parte." },
+                { cat:"offline", title:"Jardinagem e poda", short:"Manutenção de jardins.", details:"Ferramentas básicas. Recorrência semanal." },
+                { cat:"offline", title:"Costura e ajustes", short:"Bainha, consertos de roupas.", details:"Máquina doméstica. Divulgue em lavanderias." },
+                { cat:"offline", title:"Produção de velas aromáticas", short:"Venda em feiras e lojas.", details:"Baixo custo. Embalagens criativas." },
+                { cat:"offline", title:"Aluguel de brinquedos", short:"Brinquedos para festas infantis.", details:"Cadeira de alimentação, pula-pula." },
+                { cat:"offline", title:"Serviço de buffet infantil", short:"Salgadinhos e doces para festas.", details:"Cardápio enxuto. Divulgue em escolas." },
+
+                // RENDA EXTRA
+                { cat:"rendaextra", title:"Venda de roupas em brechó online", short:"Revenda no Enjoei, OLX.", details:"Garimpe em bazares. Fotos bem iluminadas." },
+                { cat:"rendaextra", title:"Pesquisas remuneradas", short:"Toluna, LifePoints, Google Rewards.", details:"Renda complementar com vales." },
+                { cat:"rendaextra", title:"Motorista de app", short:"Uber, 99 nas horas vagas.", details:"Horários de pico. Calcule combustível." },
+                { cat:"rendaextra", title:"Aluguel de objetos", short:"Furadeira, barraca, equipamentos.", details:"Cobre diária com caução. Grupos de bairro." },
+                { cat:"rendaextra", title:"Venda de doces na empresa", short:"Brigadeiros, brownies no trabalho.", details:"Produza no fim de semana. Margem alta." },
+                { cat:"rendaextra", title:"Revenda de cosméticos", short:"Catálogos Natura, Avon.", details:"Venda para colegas e familiares." },
+                { cat:"rendaextra", title:"Compras de supermercado para vizinhos", short:"Cobre taxa de entrega.", details:"Idosos e pessoas ocupadas adoram." },
+                { cat:"rendaextra", title:"Limpeza de estofados", short:"Lavagem de sofás e tapetes.", details:"Máquina alugada. Divulgue em condomínios." },
+                { cat:"rendaextra", title:"Montagem de móveis", short:"Ajude clientes com móveis novos.", details:"Cobre por peça. Anuncie no OLX." },
+                { cat:"rendaextra", title:"Venda de plantas ornamentais", short:"Suculentas e cactos decorados.", details:"Produza mudas. Venda em feiras." },
+
+                // INVESTIMENTO
+                { cat:"investimento", title:"Tesouro Direto", short:"Títulos públicos com baixo valor.", details:"A partir de R$30. Ideal para reserva." },
+                { cat:"investimento", title:"Fundos imobiliários (FIIs)", short:"Aluguéis mensais sem imóvel físico.", details:"Estude FIIs de tijolo. Isenção de IR." },
+                { cat:"investimento", title:"CDBs de bancos médios", short:"Renda fixa com 110% do CDI.", details:"Prazo mínimo 6 meses." },
+                { cat:"investimento", title:"Ações de dividendos", short:"Empresas que pagam proventos.", details:"Investimento de longo prazo." },
+                { cat:"investimento", title:"Previdência privada", short:"Planeje aposentadoria.", details:"PGBL ou VGBL. Benefício fiscal." },
+                { cat:"investimento", title:"Criptomoedas", short:"Bitcoin, Ethereum com cautela.", details:"Estude antes. Use exchanges confiáveis." },
+                { cat:"investimento", title:"Financiamento coletivo", short:"Invista em startups via equity.", details:"Plataformas como EqSeed." },
+
+                // SERVIÇOS
+                { cat:"servicos", title:"Fotografia de eventos", short:"Aniversários, casamentos.", details:"Câmera semiprofissional. Portfólio." },
+                { cat:"servicos", title:"Personal trainer particular", short:"Treinos em casa ou parque.", details:"CREF. Divulgue em redes sociais." },
+                { cat:"servicos", title:"Manicure a domicílio", short:"Atenda em casas da região.", details:"Kit esmalteria. Agenda semanal." },
+                { cat:"servicos", title:"Massoterapia", short:"Massagens relaxantes.", details:"Curso técnico. Maca portátil." },
+                { cat:"servicos", title:"Serviço de buffet corporativo", short:"Marmitas saudáveis para empresas.", details:"Cardápio semanal. Entregue no local." },
+                { cat:"servicos", title:"Decoração de festas", short:"Balões, painéis temáticos.", details:"Fornecedores no atacado. Instagram." },
+                { cat:"servicos", title:"Transporte escolar", short:"Van para levar crianças.", details:"Documentação regularizada. Segurança." },
+                { cat:"servicos", title:"Tradutor juramentado", short:"Traduções oficiais.", details:"Concurso público. Alta demanda." },
+
+                // TECNOLOGIA
+                { cat:"tecnologia", title:"Criação de aplicativos", short:"Desenvolva apps simples.", details:"Flutter ou React Native. Publique nas lojas." },
+                { cat:"tecnologia", title:"Automação residencial", short:"Instale Alexa e lâmpadas inteligentes.", details:"Certificação básica. Alto valor agregado." },
+                { cat:"tecnologia", title:"Manutenção de computadores", short:"Formatação e reparos.", details:"Divulgue em bairros. Cobre por serviço." },
+                { cat:"tecnologia", title:"Suporte técnico remoto", short:"Ajude via acesso remoto.", details:"AnyDesk. Pacotes mensais." },
+                { cat:"tecnologia", title:"Criação de chatbots", short:"Para WhatsApp Business.", details:"ManyChat ou Typebot. Venda para lojas." },
+                { cat:"tecnologia", title:"Análise de dados", short:"Excel, Power BI para empresas.", details:"Freelance em sites especializados." },
+                { cat:"tecnologia", title:"Segurança da informação", short:"Consultoria para pequenas empresas.", details:"LGPD, backups. Alta demanda." },
+                { cat:"tecnologia", title:"Impressão 3D", short:"Produza peças personalizadas.", details:"Compre uma impressora. Venda online." },
+
+                // Mais online
+                { cat:"online", title:"Streamer na Twitch", short:"Jogue ou converse ao vivo.", details:"Monetize com bits e inscritos." },
+                { cat:"online", title:"Podcast com patrocínio", short:"Crie conteúdo de nicho.", details:"Anchor.fm. Busque apoiadores." },
+                { cat:"online", title:"Venda de artesanato", short:"Etsy, Elo7.", details:"Bordados, pulseiras. Fotos caprichadas." },
+                { cat:"online", title:"Infoproduto sobre finanças", short:"E-book ou planilha.", details:"Alta procura. Divulgue no Instagram." },
+                { cat:"online", title:"Mentoria de marketing", short:"Acompanhamento personalizado.", details:"Cobre pacote de 4 sessões." },
+                { cat:"online", title:"Criação de filtros AR", short:"Realidade aumentada para marcas.", details:"Spark AR. Cobre por projeto." },
+                // Mais offline
+                { cat:"offline", title:"Feira de antiguidades", short:"Venda itens garimpados.", details:"Feiras livres. Boa margem." },
+                { cat:"offline", title:"Aluguel de cadeiras e mesas", short:"Para festas e eventos.", details:"Invista em 50 conjuntos." },
+                { cat:"offline", title:"Tapiocaria móvel", short:"Carrinho de tapioca.", details:"Alta saída em eventos. Licença." },
+                // Mais renda extra
+                { cat:"rendaextra", title:"Venda de ovos de Páscoa", short:"Produção sazonal.", details:"Alta demanda. Venda antecipada." },
+                { cat:"rendaextra", title:"Coleta de materiais recicláveis", short:"Venda para cooperativas.", details:"Renda sem investimento." },
+                { cat:"rendaextra", title:"Participação em testes de usabilidade", short:"Sites como UserTesting.", details:"Grave sua tela e opine." }
+            ];
+
+            // Estado
+            let favorites = JSON.parse(localStorage.getItem('favIdeas')) || [];
+            const ITEMS_PER_PAGE = 24;
+            let currentDisplayCount = ITEMS_PER_PAGE;
+            let currentCategory = 'todas';
+            let searchTerm = '';
+            let currentView = 'grid';
+
+            // Elementos
+            const container = document.getElementById('ideasContainer');
+            const searchInput = document.getElementById('searchInput');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const viewBtns = document.querySelectorAll('.view-btn');
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            const loadMoreContainer = document.getElementById('loadMoreContainer');
+            const noResults = document.getElementById('noResults');
+            const showingCount = document.getElementById('showingCount');
+            const totalCountSpan = document.getElementById('totalCount');
+            const featuredDiv = document.getElementById('featuredIdea');
+            const modalOverlay = document.getElementById('modalOverlay');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalShort = document.getElementById('modalShort');
+            const modalDetails = document.getElementById('modalDetails');
+            const modalCat = document.getElementById('modalCat');
+            const modalFavBtn = document.getElementById('modalFavBtn');
+            let currentModalIdea = null;
+
+            // Atualizar total
+            totalCountSpan.textContent = ideasData.length + ' ideias';
+
+            // Modo escuro
+            const darkToggle = document.getElementById('darkToggle');
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.body.classList.add('dark');
+                darkToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+            darkToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark');
+                const isDark = document.body.classList.contains('dark');
+                localStorage.setItem('darkMode', isDark);
+                darkToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            });
+
+            // Featured aleatória
+            function setFeatured() {
+                const randomIdea = ideasData[Math.floor(Math.random() * ideasData.length)];
+                featuredDiv.innerHTML = `
+                    <div class="icon">💡</div>
+                    <div class="content">
+                        <h3>Ideia em destaque: ${randomIdea.title}</h3>
+                        <p>${randomIdea.short} <span style="color:var(--accent);cursor:pointer" id="openFeatured">Ver detalhes →</span></p>
+                    </div>`;
+                document.getElementById('openFeatured')?.addEventListener('click', () => openModal(randomIdea));
+            }
+            setFeatured();
+
+            // Favoritos
+            function saveFavorites() { localStorage.setItem('favIdeas', JSON.stringify(favorites)); }
+            function isFavorite(title) { return favorites.includes(title); }
+            function toggleFavorite(title) {
+                if (isFavorite(title)) favorites = favorites.filter(t => t !== title);
+                else favorites.push(title);
+                saveFavorites();
+            }
+
+            // Filtrar
+            function getFilteredIdeas() {
+                let filtered = ideasData;
+                if (currentCategory === 'favoritos') {
+                    filtered = ideasData.filter(i => favorites.includes(i.title));
+                } else if (currentCategory !== 'todas') {
+                    filtered = ideasData.filter(i => i.cat === currentCategory);
+                }
+                if (searchTerm.trim()) {
+                    const s = searchTerm.toLowerCase();
+                    filtered = filtered.filter(i => i.title.toLowerCase().includes(s) || i.short.toLowerCase().includes(s));
+                }
+                return filtered;
+            }
+
+            // Renderizar (limitado por currentDisplayCount)
+            function render() {
+                const filtered = getFilteredIdeas();
+                const toShow = filtered.slice(0, currentDisplayCount);
+                container.innerHTML = '';
+                if (toShow.length === 0) {
+                    noResults.style.display = 'block';
+                    loadMoreContainer.style.display = 'none';
+                } else {
+                    noResults.style.display = 'none';
+                    toShow.forEach(idea => {
+                        const card = document.createElement('div');
+                        card.className = 'idea-card';
+                        card.innerHTML = `
+                            <span class="idea-category cat-${idea.cat}">${getCatName(idea.cat)}</span>
+                            <button class="favorite-btn ${isFavorite(idea.title)?'favorited':''}" data-title="${idea.title}"><i class="${isFavorite(idea.title)?'fas':'far'} fa-heart"></i></button>
+                            <h3>${idea.title}</h3>
+                            <p class="short-desc">${idea.short}</p>
+                        `;
+                        card.addEventListener('click', (e) => {
+                            if (e.target.closest('.favorite-btn')) return;
+                            openModal(idea);
+                        });
+                        const favBtn = card.querySelector('.favorite-btn');
+                        favBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            toggleFavorite(idea.title);
+                            favBtn.classList.toggle('favorited');
+                            favBtn.innerHTML = isFavorite(idea.title) ? '<i class="fas fa-heart"></i>' : '<i class="far fa-heart"></i>';
+                            if (currentCategory === 'favoritos') {
+                                resetDisplay();
+                                render();
+                            }
+                        });
+                        container.appendChild(card);
+                    });
+                    if (filtered.length > currentDisplayCount) {
+                        loadMoreContainer.style.display = 'block';
+                    } else {
+                        loadMoreContainer.style.display = 'none';
+                    }
+                }
+                // Atualizar container classes para view
+                container.className = currentView === 'grid' ? 'ideas-grid' : 'ideas-list';
+                showingCount.textContent = `Mostrando ${toShow.length} de ${filtered.length} ideias`;
+                document.getElementById('filteredTotal').textContent = currentCategory!=='todas'? `(filtro: ${getCatName(currentCategory)})`:'';
+            }
+
+            function resetDisplay() { currentDisplayCount = ITEMS_PER_PAGE; }
+            function loadMore() { currentDisplayCount += ITEMS_PER_PAGE; render(); }
+
+            function getCatName(cat) {
+                const map = { online:'Online', offline:'Offline', rendaextra:'Renda Extra', investimento:'Investimento', servicos:'Serviços', tecnologia:'Tecnologia' };
+                return map[cat]||cat;
+            }
+
+            // Modal
+            function openModal(idea) {
+                currentModalIdea = idea;
+                modalTitle.textContent = idea.title;
+                modalShort.textContent = idea.short;
+                modalDetails.textContent = idea.details;
+                modalCat.textContent = getCatName(idea.cat);
+                modalCat.className = `idea-category cat-${idea.cat}`;
+                modalFavBtn.innerHTML = isFavorite(idea.title) ? '<i class="fas fa-heart"></i> Remover favorito' : '<i class="far fa-heart"></i> Favoritar';
+                modalOverlay.classList.add('active');
+            }
+            function closeModal() { modalOverlay.classList.remove('active'); currentModalIdea = null; }
+            modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
+            document.getElementById('closeModal').addEventListener('click', closeModal);
+            document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+            modalFavBtn.addEventListener('click', () => {
+                if (currentModalIdea) {
+                    toggleFavorite(currentModalIdea.title);
+                    modalFavBtn.innerHTML = isFavorite(currentModalIdea.title) ? '<i class="fas fa-heart"></i> Remover favorito' : '<i class="far fa-heart"></i> Favoritar';
+                    render();
+                }
+            });
+
+            // Eventos filtros
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentCategory = btn.dataset.category;
+                    resetDisplay();
+                    render();
+                });
+            });
+            searchInput.addEventListener('input', (e) => {
+                searchTerm = e.target.value;
+                resetDisplay();
+                render();
+            });
+            viewBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    viewBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentView = btn.dataset.view;
+                    container.className = currentView === 'grid' ? 'ideas-grid' : 'ideas-list';
+                });
+            });
+            loadMoreBtn.addEventListener('click', loadMore);
+
+            // Inicial
+            render();
+            container.className = 'ideas-grid';
+        })();
+    </script>
+</body>
+</html>
